@@ -1,4 +1,4 @@
-package com.example.demo;
+package com.example.demo.exception;
 
 import java.util.Map;
 import org.springframework.http.ResponseEntity;
@@ -7,7 +7,6 @@ import org.springframework.web.HttpRequestMethodNotSupportedException;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.method.annotation.*;
-import org.springframework.web.server.ResponseStatusException;
 import org.springframework.web.servlet.resource.NoResourceFoundException;
 
 @RestControllerAdvice
@@ -31,9 +30,9 @@ public class ErrorHandler {
     @ExceptionHandler(HttpRequestMethodNotSupportedException.class)
     ResponseEntity<?> method() { return error(405, "METHOD_NOT_ALLOWED"); }
 
-    @ExceptionHandler(ResponseStatusException.class)
-    ResponseEntity<?> conflict(ResponseStatusException e) {
-        return error(e.getStatusCode().value(), "BODY_NOT_VALID");
+    @ExceptionHandler(DuplicateEmailException.class)
+    ResponseEntity<?> conflict() {
+        return error(409, "BODY_NOT_VALID");
     }
 
     @ExceptionHandler(Exception.class)

@@ -1,4 +1,4 @@
-package com.example.demo;
+package com.example.demo.entity;
 
 import jakarta.persistence.*;
 import java.time.*;
@@ -21,5 +21,4 @@ public class User {
     public String picture;
     @Embedded
     public Location location;
-    
 }
